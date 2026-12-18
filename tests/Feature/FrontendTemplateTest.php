@@ -157,9 +157,21 @@ class FrontendTemplateTest extends TestCase
             ->assertSee('href="'.route('register').'"', false);
     }
 
+    public function test_register_uses_compact_split_form_with_accessible_social_options(): void
+    {
+        $this->get('/register')->assertOk()
+            ->assertSee('class="pg-auth pg-auth--split pg-auth--register"', false)
+            ->assertSee('class="pg-auth__form-wrap pg-auth__form-wrap--register"', false)
+            ->assertSee('Continue with Google')
+            ->assertSee('Continue with GitHub')
+            ->assertSee('name="terms"', false)
+            ->assertDontSee('class="pg-auth__providers-label"', false)
+            ->assertDontSee('class="pg-auth__banner"', false);
+    }
+
     public function test_guest_auth_pages_use_project_styling(): void
     {
-        foreach (['/login', '/register', '/reset-password', '/change-password'] as $path) {
+        foreach (['/login', '/register', '/reset-password'] as $path) {
             $this->get($path)
                 ->assertOk()
                 ->assertSee('assets/css/parkandgo-auth.css')
