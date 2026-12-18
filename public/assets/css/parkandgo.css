@@ -1,0 +1,57 @@
+/* Park and Go shell: app navigation and page header. Page styles are loaded separately. */
+:root { --pg-orange: #fb6340; --pg-ink: #344767; --pg-muted: #67748e; --pg-surface: #fff; --pg-page: #f8f9fa; }
+*, *::before, *::after { box-sizing: border-box; }
+html { font-family: "Open Sans", system-ui, sans-serif; }
+body { margin: 0; }
+button, input { font: inherit; }
+button { cursor: pointer; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--pg-orange); outline-offset: 3px; }
+.pg-shell { min-height: 100vh; color: var(--pg-ink); background: var(--pg-page); }
+.pg-shell::before { content: ""; position: absolute; inset: 0 0 auto; height: 300px; background: var(--pg-orange); pointer-events: none; }
+.pg-sidebar { position: fixed; z-index: 20; top: 16px; bottom: 16px; left: 24px; width: 250px; display: flex; flex-direction: column; overflow: hidden; border-radius: 16px; background: var(--pg-surface); box-shadow: 0 12px 34px rgba(35, 48, 74, .12); }
+.pg-sidebar-head { min-height: 88px; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #eef0f4; }
+.pg-brand { font-size: 1rem; font-weight: 700; text-decoration: none; white-space: nowrap; }
+.pg-sidebar-links { min-height: 0; overflow-y: auto; padding: 14px 12px 24px; overscroll-behavior: contain; }
+.pg-nav-link { min-height: 52px; display: flex; align-items: center; gap: 12px; margin-bottom: 3px; padding: 8px 12px; border-radius: 9px; color: var(--pg-muted); font-size: .875rem; font-weight: 600; text-decoration: none; line-height: 1.35; }
+.pg-nav-link:hover, .pg-nav-link:focus-visible { color: var(--pg-ink); background: #f5f7fb; }
+.pg-nav-link.active { color: var(--pg-ink); background: #f6f9fc; }
+.pg-nav-link svg { width: 22px; height: 22px; flex: none; }
+.pg-nav-link.active svg { color: var(--pg-orange); }
+.pg-main { position: relative; z-index: 1; min-width: 0; margin-left: 290px; padding: 16px 24px 32px 0; }
+.pg-topnav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 10px 20px; color: #fff; }
+.pg-breadcrumb { margin: 0 0 3px; font-size: .8rem; opacity: .8; }
+.pg-page-title { margin: 0; font-size: 1rem; font-weight: 700; }
+.pg-topnav-actions { display: flex; align-items: center; gap: 14px; }
+.pg-logout { border: 0; padding: 10px 12px; background: transparent; color: #fff; font-weight: 700; }
+.pg-logout:hover { text-decoration: underline; }
+.pg-menu-button, .pg-sidebar-close { display: none; }
+@media (max-width: 1199px) {
+    .pg-main { margin-left: 0; padding: 16px 20px 32px; }
+    .pg-sidebar { left: 0; top: 0; bottom: 0; height: 100dvh; max-height: 100vh; border-radius: 0 16px 16px 0; transform: translateX(-105%); transition: transform .22s ease; }
+    .pg-shell.pg-nav-open .pg-sidebar { transform: translateX(0); }
+    .pg-shell.pg-nav-open::after { content: ""; position: fixed; z-index: 15; inset: 0; background: rgba(28, 38, 56, .48); }
+    .pg-menu-button { display: flex; flex-direction: column; justify-content: center; gap: 5px; width: 44px; height: 44px; padding: 8px; border: 0; background: transparent; }
+    .pg-menu-button span { display: block; width: 22px; height: 2px; border-radius: 2px; background: #fff; }
+    .pg-sidebar-close { display: block; border: 0; padding: 8px; background: transparent; color: var(--pg-muted); font-size: 1.75rem; line-height: 1; }
+}
+@media (max-width: 575px) {
+    .pg-main { padding: 12px 14px 24px; }
+    .pg-topnav { padding: 8px 4px 16px; }
+}
+/* Laravel's built-in password and verification pages use the same local shell. */
+.pg-auth-fallback { min-height: 100vh; background: var(--pg-page); color: var(--pg-ink); }
+.pg-auth-fallback > .container { width: min(100% - 32px, 720px); margin: 8vh auto; }
+.pg-auth-fallback .row { display: flex; justify-content: center; }
+.pg-auth-fallback .col-md-8 { width: 100%; }
+.pg-auth-fallback .card { overflow: hidden; border-radius: 12px; background: #fff; box-shadow: 0 12px 34px rgba(35, 48, 74, .1); }
+.pg-auth-fallback .card-header { padding: 24px 30px 12px; font-size: 1.2rem; font-weight: 700; }
+.pg-auth-fallback .card-body { padding: 18px 30px 30px; }
+.pg-auth-fallback .card-body .row { display: block; margin-bottom: 16px; }
+.pg-auth-fallback label { display: block; margin-bottom: 6px; font-weight: 600; }
+.pg-auth-fallback .form-control { display: block; width: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid #d2d6da; border-radius: 8px; }
+.pg-auth-fallback .btn { display: inline-block; min-height: 44px; padding: 11px 22px; border: 0; border-radius: 8px; background: var(--pg-orange); color: #fff; font-weight: 700; text-decoration: none; }
+.pg-auth-fallback .btn-link { padding: 8px; background: transparent; color: var(--pg-orange); }
+.pg-auth-fallback .invalid-feedback { display: block; color: #b42318; margin-top: 5px; }
+.pg-auth-fallback .alert-success { padding: 12px; border-radius: 8px; background: #e6f6ec; color: #146c43; }
+@media (prefers-reduced-motion: reduce) { .pg-sidebar { transition: none; } }
