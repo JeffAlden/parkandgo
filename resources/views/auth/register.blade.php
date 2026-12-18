@@ -5,13 +5,13 @@
 @endpush
 
 @section('content')
-<main class="pg-auth pg-auth--register">
-    <div class="pg-auth__banner" style="background-image: linear-gradient(rgba(24, 29, 42, .65), rgba(24, 29, 42, .65)), url('{{ asset('img/parking1.jpg') }}')">
-        <h1>Welcome!</h1>
-        <p>Manage your parking activity with one account. Sign up with email, Google or GitHub.</p>
-    </div>
-    <section class="pg-auth__register-card" aria-labelledby="register-title">
-        <h2 id="register-title">Register</h2>
+<main class="pg-auth pg-auth--split pg-auth--register">
+    <section class="pg-auth__panel" aria-labelledby="register-title">
+        <div class="pg-auth__form-wrap pg-auth__form-wrap--register">
+            <header class="pg-auth__header">
+                <h1 id="register-title">Create your account</h1>
+                <p>Sign up with email, Google or GitHub.</p>
+            </header>
         @include('auth.partials.social-options', ['socialFirst' => true])
         <div class="pg-auth__separator"><span>or sign up with email</span></div>
         <form method="POST" action="{{ route('register.perform') }}">
@@ -38,6 +38,14 @@
             <button type="submit" class="pg-auth__button pg-auth__button--dark">Sign up with email</button>
         </form>
         <p class="pg-auth__signin">Already have an account? <a href="{{ route('login') }}">Sign in</a></p>
+        </div>
     </section>
+    <aside class="pg-auth__visual pg-auth__visual--tinted" aria-hidden="true">
+        <div class="pg-auth__photo" style="background-image: url('{{ asset('img/parking1.jpg') }}')"></div>
+        <div class="pg-auth__visual-copy">
+            <h2>Welcome!</h2>
+            <p>Manage your parking activity with one account.</p>
+        </div>
+    </aside>
 </main>
 @endsection

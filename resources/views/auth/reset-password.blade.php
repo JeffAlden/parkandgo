@@ -12,6 +12,9 @@
                 <h1 id="reset-title">Reset your password</h1>
                 <p>Enter your email and please wait a few seconds</p>
             </header>
+            @if (session('status'))
+                <p class="pg-auth__notice pg-auth__notice--success" role="status">{{ session('status') }}</p>
+            @endif
             <form method="POST" action="{{ route('reset.perform') }}">
                 @csrf
                 <div class="pg-auth__field">
@@ -20,6 +23,9 @@
                     @error('email') <p class="pg-auth__error" id="reset-email-error">{{ $message }}</p> @enderror
                 </div>
                 <button type="submit" class="pg-auth__button">Send Reset Link</button>
+                @if ($errors->any())
+                    <p class="pg-auth__notice" role="alert">@foreach ($errors->all() as $error)<span class="pg-auth__error">{{ $error }}</span><br>@endforeach</p>
+                @endif
             </form>
             <div class="pg-auth__alerts" id="alert">
                 @include('components.alert')
