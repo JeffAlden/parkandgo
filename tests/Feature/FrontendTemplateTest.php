@@ -22,6 +22,14 @@ class FrontendTemplateTest extends TestCase
             ->assertSee('Income Generator');
     }
 
+    public function test_login_page_links_to_email_registration(): void
+    {
+        $this->get('/login')
+            ->assertOk()
+            ->assertSee('Create an account')
+            ->assertSee('href="'.route('register').'"', false);
+    }
+
     public function test_guest_auth_pages_use_project_styling(): void
     {
         foreach (['/login', '/register', '/reset-password', '/change-password'] as $path) {
