@@ -1,66 +1,91 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Park and Go
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Park and Go is a Laravel parking-management app. Staff can record arriving vehicles, view the parked fleet, check vehicles out, print receipts, and review periodic and income reports. The dashboard and authentication screens use project-owned HTML/CSS/JavaScript; Blade renders the HTML and connects forms and data to Laravel.
 
-## About Laravel
+## Tech stack
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- PHP 8.1+ and Laravel 10 (authentication and server-rendered Blade pages)
+- MariaDB or MySQL (users and vehicle records)
+- HTML, CSS, JavaScript, Bootstrap, Chart.js, and jQuery/DataTables on the pages that use them
+- Composer for PHP dependencies; Node.js/npm and Vite for frontend build tooling
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Download or clone
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+With Git installed:
 
-## Learning Laravel
+```bash
+git clone https://github.com/JeffAlden/parkandgo.git
+cd parkandgo
+```
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+To use the HTML frontend feature branch before it is merged, clone it with `git clone --branch feat/html-frontend-by-feature https://github.com/JeffAlden/parkandgo.git` instead.
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+Without Git, open [the repository on GitHub](https://github.com/JeffAlden/parkandgo), choose the desired branch, select **Code → Download ZIP**, extract it, and open the extracted project directory. The feature branch ZIP is also available at [this link](https://github.com/JeffAlden/parkandgo/archive/refs/heads/feat/html-frontend-by-feature.zip).
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains over 2000 video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Requirements
 
-## Laravel Sponsors
+- PHP 8.1 or later with the extensions required by Laravel and `pdo_mysql` enabled
+- Composer
+- MariaDB or MySQL (XAMPP's MariaDB is suitable for local use)
+- Node.js and npm if you want to run the frontend build
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the Laravel [Patreon page](https://patreon.com/taylorotwell).
+Run these commands in the project directory. If XAMPP's PHP is not on your PATH, use its PHP executable (for example, `C:\xampp\php\php.exe`) instead of `php` in the commands below.
 
-### Premium Partners
+## Install and configure
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Cubet Techno Labs](https://cubettech.com)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[Many](https://www.many.co.uk)**
-- **[Webdock, Fast VPS Hosting](https://www.webdock.io/en)**
-- **[DevSquad](https://devsquad.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[OP.GG](https://op.gg)**
-- **[WebReinvent](https://webreinvent.com/?utm_source=laravel&utm_medium=github&utm_campaign=patreon-sponsors)**
-- **[Lendio](https://lendio.com)**
+1. Start MariaDB/MySQL. Create an empty database using your SQL client or [phpMyAdmin](http://localhost/phpmyadmin/). If you already have Park and Go data, back it up and use its existing database instead; do not import a new schema over it.
+2. Install PHP dependencies and create a private environment file:
 
-## Contributing
+   ```bash
+   composer install
+   cp .env.example .env
+   php artisan key:generate
+   ```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+   In PowerShell, use `Copy-Item .env.example .env` instead of `cp .env.example .env`.
+3. Edit your local `.env` (never commit it). Set `APP_NAME="Park and Go"`, `APP_URL=http://127.0.0.1:8000`, and your own `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, and `DB_PASSWORD`. The sample values in `.env.example` are placeholders, not guaranteed database credentials.
+4. For a new, empty database, create the tables:
 
-## Code of Conduct
+   ```bash
+   php artisan migrate
+   ```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+   For an existing Park and Go database, check its schema and migration history before running migrations. Do not use `migrate:fresh` on a database with data.
+5. If you need the Vite build tooling, install its locked dependencies and build:
 
-## Security Vulnerabilities
+   ```bash
+   npm ci
+   npm run build
+   ```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+   The active app pages load their project CSS/JavaScript from `public/assets`, so `npm run dev` is not required to view them.
 
-## License
+## Run
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+```bash
+php artisan serve --host=127.0.0.1 --port=8000
+```
+
+Open [http://127.0.0.1:8000/login](http://127.0.0.1:8000/login) in your browser. Keep the terminal running while using the app; stop the server with Ctrl+C. If port 8000 is occupied, choose another port and update `APP_URL` accordingly. The web server must serve the Laravel `public/` directory, not the repository root.
+
+## Use the app
+
+- Sign in with an account from your database, or use `/register` to create one. Dashboard: `/dashboard`.
+- Vehicle management and reports require an authenticated user whose **username is exactly `admin`**; this is enforced by the `admin-actions` gate. Use a strong, unique password for this account. The included database seeder creates a demonstration admin with a known password, so **do not run `php artisan db:seed` on a real or publicly accessible database**.
+- **Parked Fleet Overview** (`/vehicles`): register, inspect, or remove parked vehicles; check one out to record its departure and fee.
+- **Checked Out Vehicles** (`/checked-out-vehicles`): view completed departures and open/print a receipt.
+- **Report Generator** (`/report/generator`): select a date range for a periodic report.
+- **Income Generator** (`/income-report`): review parking income by date range and download CSV.
+- Password-reset email requires a working mail configuration in your private `.env`; the example mail settings alone may not deliver mail.
+
+## Verify and troubleshoot
+
+```bash
+php artisan test
+npm run build
+php artisan route:list
+```
+
+If the app cannot connect to MariaDB, check that the database service is running, the database exists, `pdo_mysql` is enabled, and your private `.env` matches its connection settings. After changing `.env`, run `php artisan config:clear`. An HTTP 403 on vehicle or report pages usually means the signed-in username is not `admin`.
+
+Never commit `.env`, passwords, database exports, logs, generated caches, or dependency directories. `.gitignore` excludes local files, but it does not remove anything already tracked by Git.

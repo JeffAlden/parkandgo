@@ -1,19 +1,40 @@
-/.phpunit.cache
+# Private configuration and credentials
+.env
+.env.*
+!.env.example
+!.env.*.example
+auth.json
+/storage/*.key
+
+# Dependencies and generated assets
+/vendor
 /node_modules
 /public/build
 /public/hot
 /public/storage
-/storage/*.key
-/vendor
-.env
-.env.backup
-.env.production
+
+# Local databases and exports
+/database/*.sqlite
+/database/*.sqlite3
+/database/*.sql
+/database/*.sql.gz
+/backups/
+
+# Local caches, logs, and temporary files
+/.phpunit.cache
 .phpunit.result.cache
+*.log
+*.tmp
+/.cache/
+/tmp/
 Homestead.json
 Homestead.yaml
-auth.json
-npm-debug.log
-yarn-error.log
+
+# Editors and operating systems
 /.fleet
 /.idea
 /.vscode
+.DS_Store
+Thumbs.db
+npm-debug.log
+yarn-error.log
