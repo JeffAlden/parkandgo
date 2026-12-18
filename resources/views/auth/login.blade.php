@@ -12,6 +12,9 @@
                 <h1 id="login-title">Park and Go</h1>
                 <p>Enter your email and password to sign in</p>
             </header>
+            @if (session('error'))
+                <p class="pg-auth__notice" role="alert">{{ session('error') }}</p>
+            @endif
             <form method="POST" action="{{ route('login.perform') }}">
                 @csrf
                 <div class="pg-auth__field">
@@ -30,7 +33,9 @@
                 </label>
                 <button type="submit" class="pg-auth__button">Sign in</button>
             </form>
-            <p class="pg-auth__footnote">Forgot you password? Reset your password <a href="{{ route('reset-password') }}">here</a></p>
+            @include('auth.partials.social-options')
+            <p class="pg-auth__footnote">Forgot your password? <a href="{{ route('reset-password') }}">Reset it</a></p>
+            <p class="pg-auth__footnote pg-auth__footnote--register">New to Park and Go? <a href="{{ route('register') }}">Create an account</a></p>
         </div>
     </section>
     <aside class="pg-auth__visual" aria-hidden="true">

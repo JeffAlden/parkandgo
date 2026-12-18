@@ -4,7 +4,7 @@ Park and Go is a Laravel parking-management app. Staff can record arriving vehic
 
 ## Tech stack
 
-- PHP 8.1+ and Laravel 10 (authentication and server-rendered Blade pages)
+- PHP 8.1+ and Laravel 10 with Laravel Socialite (authentication and server-rendered Blade pages)
 - MariaDB or MySQL (users and vehicle records)
 - HTML, CSS, JavaScript, Bootstrap, Chart.js, and jQuery/DataTables on the pages that use them
 - Composer for PHP dependencies; Node.js/npm and Vite for frontend build tooling
@@ -50,7 +50,7 @@ Run these commands in the project directory. If XAMPP's PHP is not on your PATH,
    php artisan migrate
    ```
 
-   For an existing Park and Go database, check its schema and migration history before running migrations. Do not use `migrate:fresh` on a database with data.
+   For an existing Park and Go database, back up your data and run `php artisan migrate` to add the nullable `github_id` and `google_id` columns; check the schema and migration history first. Do not use `migrate:fresh` on a database with data.
 5. If you need the Vite build tooling, install its locked dependencies and build:
 
    ```bash
@@ -68,10 +68,21 @@ php artisan serve --host=127.0.0.1 --port=8000
 
 Open [http://127.0.0.1:8000/login](http://127.0.0.1:8000/login) in your browser. Keep the terminal running while using the app; stop the server with Ctrl+C. If port 8000 is occupied, choose another port and update `APP_URL` accordingly. The web server must serve the Laravel `public/` directory, not the repository root.
 
+## Google and GitHub sign-in setup (optional)
+
+Email/password registration works without OAuth. The Google and GitHub buttons and icons are always visible on `/login` and `/register`; before you configure a provider, clicking its button returns to login with a setup message.
+
+- **Google:** In Google Cloud Console, create or select a project, configure its OAuth consent screen, and create an OAuth client of type **Web application**. Add `http://127.0.0.1:8000/auth/google/callback` as an authorized redirect URI. Set `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, and `GOOGLE_REDIRECT_URI` in your **private** `.env`. If your OAuth consent screen is in testing mode, add test users or publish the app according to Google's requirements.
+- **GitHub:** In GitHub **Settings → Developer settings → OAuth Apps**, create a **New OAuth App**. Set its homepage URL to `http://127.0.0.1:8000` and its authorization callback URL to `http://127.0.0.1:8000/auth/github/callback`. Set `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET`, and `GITHUB_REDIRECT_URI` in your **private** `.env`.
+
+For both providers, use your actual host and HTTPS in production. Match `APP_URL`, the registered callback URI, and the URI in `.env` exactly (including the host and port); OAuth uses the browser session to verify state. Never put client secrets in frontend code or committed files. After updating `.env`, run `php artisan config:clear` and, after backing up an existing database, `php artisan migrate`.
+
+New social accounts require a verified email and are regular users, not admins. An existing email/password account is **not** automatically linked to Google or GitHub, even if the emails match. Sign in using its existing method instead. The local test suite simulates provider callbacks; live OAuth still requires your provider credentials and a complete browser round trip.
+
 ## Use the app
 
-- Sign in with an account from your database, or use `/register` to create one. Dashboard: `/dashboard`.
-- Vehicle management and reports require an authenticated user whose **username is exactly `admin`**; this is enforced by the `admin-actions` gate. Use a strong, unique password for this account. The included database seeder creates a demonstration admin with a known password, so **do not run `php artisan db:seed` on a real or publicly accessible database**.
+- Sign in with an account from your database, use **Create an account** on `/login` to register with email/password, or use **Continue with Google** or **Continue with GitHub** after setup. Dashboard: `/dashboard`.
+- Vehicle management and reports require an authenticated user whose **username is exactly `admin`**; this is enforced by the `admin-actions` gate. Public registration cannot choose that reserved username. Provision an admin separately with a strong, unique password. The included database seeder creates a demonstration admin with a known password, so **do not run `php artisan db:seed` on a real or publicly accessible database**.
 - **Parked Fleet Overview** (`/vehicles`): register, inspect, or remove parked vehicles; check one out to record its departure and fee.
 - **Checked Out Vehicles** (`/checked-out-vehicles`): view completed departures and open/print a receipt.
 - **Report Generator** (`/report/generator`): select a date range for a periodic report.

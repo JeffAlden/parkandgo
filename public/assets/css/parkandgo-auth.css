@@ -47,6 +47,16 @@
 .pg-auth a:hover { text-decoration: underline; }
 .pg-auth a:focus-visible, .pg-auth button:focus-visible, .pg-auth input[type="checkbox"]:focus-visible { outline: 3px solid var(--auth-orange); outline-offset: 3px; }
 .pg-auth__footnote { color: var(--auth-muted); margin: 26px 0 0; text-align: center; font-size: 14px; }
+.pg-auth__footnote--register { margin-top: 12px; }
+.pg-auth__notice { padding: 12px 14px; margin: 0 0 20px; border: 1px solid #df9ca2; border-radius: 8px; background: #fff4f4; color: #9f2633; }
+.pg-auth__separator { display: flex; align-items: center; gap: 14px; margin: 22px 0; color: var(--auth-muted); }
+.pg-auth__separator::before, .pg-auth__separator::after { content: ""; height: 1px; flex: 1; background: var(--auth-border); }
+.pg-auth__oauth { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 46px; border: 1px solid var(--auth-border); border-radius: 8px; background: #fff; color: var(--auth-ink) !important; font-weight: 700; transition: border-color .18s, background-color .18s; }
+.pg-auth__oauth:hover { background: #f8f9fa; border-color: var(--auth-ink); text-decoration: none !important; }
+.pg-auth__oauth svg { width: 20px; height: 20px; flex: none; }
+.pg-auth__providers { display: grid; gap: 10px; }
+.pg-auth__providers-label { margin: 0 0 12px; color: var(--auth-muted); text-align: center; }
+.pg-auth__setup-note { margin: 12px 0 0; color: var(--auth-muted); font-size: 12px; line-height: 1.5; text-align: center; }
 .pg-auth__visual { position: relative; min-width: 0; min-height: 100%; }
 .pg-auth__photo { position: absolute; inset: 16px; border-radius: 12px; background-position: center; background-size: cover; }
 .pg-auth__visual--tinted .pg-auth__photo::after { content: ""; position: absolute; inset: 0; background: rgba(251, 99, 64, .56); border-radius: inherit; }

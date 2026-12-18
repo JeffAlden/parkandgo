@@ -22,6 +22,8 @@ class User extends Authenticatable
         'firstname',
         'lastname',
         'email',
+        'github_id',
+        'google_id',
         'password',
         'address',
         'city',
