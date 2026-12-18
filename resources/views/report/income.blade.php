@@ -11,7 +11,6 @@
     <div class="container mt-5">
         <h2>Income Report</h2>
         <h5>Generate income reports for vehicles based on a specific time frame.</h5>
-        <button type="submit" class="btn btn-primary">Generate Report</button>
         <form action="{{ route('income-report') }}" method="GET" class="mb-4">
             <div class="form-group">
                 <label for="start_date">Start Date:</label>
@@ -22,8 +21,9 @@
                 <label for="end_date">End Date:</label>
                 <input type="date" name="end_date" id="end_date" class="form-control" value="{{ $endDate }}">
             </div>
+            <button type="submit" class="btn btn-primary">Generate Report</button>
             <div class="text-end mt-3">
-                <a href="http://localhost:8000/dashboard" class="btn btn-primary">Back to Dashboard</a>
+                <a href="{{ route('home') }}" class="btn btn-primary">Back to Dashboard</a>
             </div>
         </form>
         <p>Total Income: ₱{{ number_format($totalIncome, 2) }}</p>

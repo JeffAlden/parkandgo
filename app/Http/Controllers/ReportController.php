@@ -8,15 +8,18 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class ReportController extends Controller
 {
+    public function __construct()
+    {
+        $this->middleware('auth');
+    }
+
     public function showReportGenerator()
     {
-        $this->authorize('admin-actions');
         return view('report.generator');
     }
 
     public function getPeriodicReport(Request $request)
     {
-        $this->authorize('admin-actions');
         $startDate = $request->input('startDate');
         $endDate = $request->input('endDate');
 
@@ -28,7 +31,6 @@ class ReportController extends Controller
 
     public function incomeReport(Request $request)
     {
-        $this->authorize('admin-actions');
 
         $startDate = $request->input('start_date');
         $endDate = $request->input('end_date');
