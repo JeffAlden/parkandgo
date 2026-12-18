@@ -1,4 +1,4 @@
-@extends('layouts.app')
+@extends('layouts.app', ['class' => 'pg-auth-fallback'])
 
 @section('content')
 <div class="container">

@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "01ffb5438d2438a9ee3d5dd6a8517d2d",
+    "content-hash": "3bb3e4fa92012a70e32e2338964cca96",
     "packages": [
         {
             "name": "brick/math",
@@ -971,54 +971,6 @@
             "time": "2023-08-27T10:19:19+00:00"
         },
         {
-            "name": "laravel-frontend-presets/argon",
-            "version": "v2.0.1",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/laravel-frontend-presets/argon.git",
-                "reference": "8f1f29a93421b854901ddc87ca99d5a7a896d627"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/laravel-frontend-presets/argon/zipball/8f1f29a93421b854901ddc87ca99d5a7a896d627",
-                "reference": "8f1f29a93421b854901ddc87ca99d5a7a896d627",
-                "shasum": ""
-            },
-            "require": {
-                "laravel/framework": "^10.0",
-                "laravel/legacy-factories": "^1.0"
-            },
-            "type": "library",
-            "extra": {
-                "laravel": {
-                    "providers": [
-                        "LaravelFrontendPresets\\ArgonPreset\\ArgonPresetServiceProvider"
-                    ]
-                }
-            },
-            "autoload": {
-                "psr-4": {
-                    "LaravelFrontendPresets\\ArgonPreset\\": "src/"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "MIT"
-            ],
-            "description": "Laravel 10.x Front-end preset for argon",
-            "homepage": "https://github.com/creativetimofficial/argon-dashboard-laravel",
-            "keywords": [
-                "Argon",
-                "laravel",
-                "preset"
-            ],
-            "support": {
-                "issues": "https://github.com/laravel-frontend-presets/argon/issues",
-                "source": "https://github.com/laravel-frontend-presets/argon/tree/v2.0.1"
-            },
-            "time": "2023-03-10T10:14:46+00:00"
-        },
-        {
             "name": "laravel/framework",
             "version": "v10.24.0",
             "source": {
@@ -1217,62 +1169,6 @@
                 "source": "https://github.com/laravel/framework"
             },
             "time": "2023-09-19T15:25:04+00:00"
-        },
-        {
-            "name": "laravel/legacy-factories",
-            "version": "v1.3.2",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/laravel/legacy-factories.git",
-                "reference": "cc6720da81094c82ea9f4737d615dd3d71f7f43d"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/laravel/legacy-factories/zipball/cc6720da81094c82ea9f4737d615dd3d71f7f43d",
-                "reference": "cc6720da81094c82ea9f4737d615dd3d71f7f43d",
-                "shasum": ""
-            },
-            "require": {
-                "illuminate/macroable": "^8.0|^9.0|^10.0",
-                "php": "^7.3|^8.0",
-                "symfony/finder": "^3.4|^4.0|^5.0|^6.0"
-            },
-            "type": "library",
-            "extra": {
-                "branch-alias": {
-                    "dev-master": "1.x-dev"
-                },
-                "laravel": {
-                    "providers": [
-                        "Illuminate\\Database\\Eloquent\\LegacyFactoryServiceProvider"
-                    ]
-                }
-            },
-            "autoload": {
-                "files": [
-                    "helpers.php"
-                ],
-                "psr-4": {
-                    "Illuminate\\Database\\Eloquent\\": "src/"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "MIT"
-            ],
-            "authors": [
-                {
-                    "name": "Taylor Otwell",
-                    "email": "taylor@laravel.com"
-                }
-            ],
-            "description": "The legacy version of the Laravel Eloquent factories.",
-            "homepage": "http://laravel.com",
-            "support": {
-                "issues": "https://github.com/laravel/framework/issues",
-                "source": "https://github.com/laravel/framework"
-            },
-            "time": "2023-01-09T14:49:00+00:00"
         },
         {
             "name": "laravel/prompts",
@@ -8306,12 +8202,12 @@
     ],
     "aliases": [],
     "minimum-stability": "stable",
-    "stability-flags": [],
+    "stability-flags": {},
     "prefer-stable": true,
     "prefer-lowest": false,
     "platform": {
         "php": "^8.1"
     },
-    "platform-dev": [],
-    "plugin-api-version": "2.6.0"
+    "platform-dev": {},
+    "plugin-api-version": "2.11.0"
 }
