@@ -98,6 +98,47 @@ class FrontendTemplateTest extends TestCase
         $this->assertMatchesRegularExpression('/<form[^>]+action="'.preg_quote(route('income-report'), '/').'"[^>]*>.*?<button type="submit"[^>]*>Generate Report<\/button>.*?<\/form>/s', $html);
     }
 
+    public function test_income_report_displays_filtered_rows_and_total(): void
+    {
+        config()->set('database.default', 'sqlite');
+        config()->set('database.connections.sqlite.database', ':memory:');
+        $this->artisan('migrate', ['--database' => 'sqlite'])->assertExitCode(0);
+        $this->actingAs(User::factory()->make(['username' => 'member']));
+        VehicleInfo::create([
+            'TicketNumber' => 'PG-001', 'PlateNumber' => 'ABC123', 'VehicleMake' => 'Toyota',
+            'DriverName' => 'Test Driver', 'DriverNumber' => '1234567890',
+            'EntryTime' => '2026-12-18 08:00:00', 'ExitTime' => '2026-12-18 10:00:00',
+            'ParkingFee' => 80, 'Remark' => 'Paid', 'Status' => 'Checked Out',
+        ]);
+
+        $this->get(route('income-report', ['start_date' => '2026-12-18', 'end_date' => '2026-12-19']))
+            ->assertOk()
+            ->assertSee('PG-001')
+            ->assertSee('ABC123')
+            ->assertSee('₱80.00');
+    }
+
+    public function test_operations_pages_share_navigation_and_table_layout(): void
+    {
+        config()->set('database.default', 'sqlite');
+        config()->set('database.connections.sqlite.database', ':memory:');
+        $this->artisan('migrate', ['--database' => 'sqlite'])->assertExitCode(0);
+        $this->actingAs(User::factory()->make(['username' => 'member']));
+
+        foreach (['vehicles.index', 'getCheckedOutVehicles', 'showReportGenerator', 'income-report'] as $route) {
+            $response = $this->get(route($route));
+            $response->assertOk()
+                ->assertSee('assets/css/parkandgo-operations.css')
+                ->assertSee('name="viewport"', false)
+                ->assertSee('id="sidenav-main"', false)
+                ->assertSee('class="pg-ops-header"', false)
+                ->assertSee('class="pg-ops-actions"', false)
+                ->assertSee('class="pg-table-scroll', false)
+                ->assertSee('pg-ops-btn', false)
+                ->assertSee('href="'.route('home').'"', false);
+        }
+    }
+
     public function test_admin_sees_sidebar_links_to_authorized_pages(): void
     {
         $response = $this->actingAs(User::factory()->make(['username' => 'admin']))->get('/dashboard');

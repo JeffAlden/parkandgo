@@ -6,34 +6,32 @@
     <title>Periodic Report Generator</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css">
     <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.11.5/css/jquery.dataTables.css">
+    @include('layouts.partials.operations-head')
 </head>
 
-<body>
-    <div class="container mt-2">
-        <div class="row">
-            <div class="col-lg-12 margin-tb">
-                <div class="pull-left">
-                    <h2>Periodic Report Generator</h2>
-                    <p class="card-text">Generate reports for vehicles that have checked out within a specific time
-                        frame.</p><br>
-                </div>
+<body class="pg-shell pg-ops">
+    @include('layouts.partials.operations-shell', ['title' => 'Periodic Report Generator'])
+    <section class="pg-ops-panel" aria-labelledby="page-title">
+        <header class="pg-ops-header">
+            <div>
+                <h1 id="page-title">Periodic Report Generator</h1>
+                <p>Generate reports for vehicles that have checked out within a specific time frame.</p>
             </div>
-        </div>
+            <div class="pg-ops-actions">
+                <a href="{{ route('home') }}" class="btn pg-ops-btn pg-ops-btn--secondary">Back to Dashboard</a>
+            </div>
+        </header>
 
-        <!-- Date Range Filters -->
-        <div class="row mb-3">
-            <div class="col-md-5">
-                <label for="startDate">Start Date:</label>
-                <input type="date" id="startDate" class="form-control">
+        <div class="pg-ops-toolbar" role="group" aria-label="Report date range">
+            <div class="pg-ops-field-group">
+                <label for="startDate">Start Date</label>
+                <input type="date" id="startDate" class="pg-ops-field">
             </div>
-            <div class="col-md-5">
-                <label for="endDate">End Date:</label>
-                <input type="date" id="endDate" class="form-control">
+            <div class="pg-ops-field-group">
+                <label for="endDate">End Date</label>
+                <input type="date" id="endDate" class="pg-ops-field">
             </div>
-            <div class="col-md-2">
-                <label>&nbsp;</label>
-                <button class="btn btn-primary form-control" id="generateReportBtn">Generate Report</button>
-            </div>
+            <button type="button" class="btn pg-ops-btn" id="generateReportBtn">Generate Report</button>
         </div>
 
         @if ($message = Session::get('success'))
@@ -41,9 +39,8 @@
                 <p>{{ $message }}</p>
             </div>
         @endif
-        <div class="container mt-2">
-            <div class="card-body">
-                <table class="table table-bordered table-striped" id="periodicReportTable">
+        <div class="pg-table-scroll pg-table-scroll--wide" role="region" aria-label="Periodic report table" tabindex="0">
+            <table class="table table-bordered table-striped" id="periodicReportTable">
                     <thead>
                         <tr>
                             <th>ID</th>
@@ -63,12 +60,9 @@
                         <!-- DataTables will dynamically render table rows here based on AJAX data -->
                     </tbody>
                 </table>
-                 <div class="text-end mt-3">
-        <a href="{{ route('home') }}" class="btn btn-primary">Back to Dashboard</a>
-    </div>
-</div>
-            </div>
         </div>
+    </section>
+    </main>
 
         <!-- Single Modal Structure -->
         <div class="modal fade" id="viewModal" tabindex="-1" aria-labelledby="viewModalLabel" aria-hidden="true">
@@ -91,7 +85,7 @@
                         <p><strong>Remark:</strong> <span id="modalRemark"></span></p>
                     </div>
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                        <button type="button" class="btn pg-ops-btn pg-ops-btn--secondary" data-bs-dismiss="modal">Close</button>
                     </div>
                 </div>
             </div>
@@ -159,10 +153,10 @@
                             data: null,
                             title: 'Action',
                             render: function(data, type, row) {
-                                return '<div class="d-flex">' +
-                                    '<button type="button" class="btn btn-primary btn-sm me-2" data-bs-toggle="modal" data-bs-target="#viewModal">View</button>' +
+                                return '<div class="pg-row-actions">' +
+                                    '<button type="button" class="btn pg-ops-btn pg-ops-btn--table pg-ops-btn--secondary" data-bs-toggle="modal" data-bs-target="#viewModal">View</button>' +
                                     '<a href="/receipt/' + data.id +
-                                    '" class="btn btn-secondary btn-sm" target="_blank">Print Receipt</a>' +
+                                    '" class="btn pg-ops-btn pg-ops-btn--table" target="_blank" rel="noopener">Print Receipt</a>' +
                                     '</div>';
                             }
                         }
@@ -207,7 +201,7 @@
 
             });
         </script>
-
+        <script src="{{ asset('assets/js/parkandgo.js') }}" defer></script>
 
 </body>
 
