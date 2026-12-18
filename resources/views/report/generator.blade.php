@@ -64,7 +64,7 @@
                     </tbody>
                 </table>
                  <div class="text-end mt-3">
-        <a href="http://localhost:8000/dashboard" class="btn btn-primary">Back to Dashboard</a>
+        <a href="{{ route('home') }}" class="btn btn-primary">Back to Dashboard</a>
     </div>
 </div>
             </div>

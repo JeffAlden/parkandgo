@@ -82,7 +82,7 @@ New social accounts require a verified email and are regular users, not admins. 
 ## Use the app
 
 - Sign in with an account from your database, use **Create an account** on `/login` to register with email/password, or use **Continue with Google** or **Continue with GitHub** after setup. Dashboard: `/dashboard`.
-- Vehicle management and reports require an authenticated user whose **username is exactly `admin`**; this is enforced by the `admin-actions` gate. Public registration cannot choose that reserved username. Provision an admin separately with a strong, unique password. The included database seeder creates a demonstration admin with a known password, so **do not run `php artisan db:seed` on a real or publicly accessible database**.
+- All signed-in users can open the vehicle and report tabs, manage vehicles (including checkouts and deletions), and view/export income reports. These pages and actions are not available to guests. Only register accounts for people trusted with driver details and financial data; public self-registration currently allows anyone to create such an account. The reserved `admin` username remains unavailable through public registration. **Do not run `php artisan db:seed` on a real or publicly accessible database**: the included seeder creates a demonstration admin with a known password.
 - **Parked Fleet Overview** (`/vehicles`): register, inspect, or remove parked vehicles; check one out to record its departure and fee.
 - **Checked Out Vehicles** (`/checked-out-vehicles`): view completed departures and open/print a receipt.
 - **Report Generator** (`/report/generator`): select a date range for a periodic report.
@@ -97,6 +97,6 @@ npm run build
 php artisan route:list
 ```
 
-If the app cannot connect to MariaDB, check that the database service is running, the database exists, `pdo_mysql` is enabled, and your private `.env` matches its connection settings. After changing `.env`, run `php artisan config:clear`. An HTTP 403 on vehicle or report pages usually means the signed-in username is not `admin`.
+If the app cannot connect to MariaDB, check that the database service is running, the database exists, `pdo_mysql` is enabled, and your private `.env` matches its connection settings. After changing `.env`, run `php artisan config:clear`. A guest request to vehicle or report pages should redirect to `/login`; a signed-in user should see all sidebar tabs. If a signed-in user still gets HTTP 403, check the deployed commit and clear cached views/routes.
 
 Never commit `.env`, passwords, database exports, logs, generated caches, or dependency directories. `.gitignore` excludes local files, but it does not remove anything already tracked by Git.

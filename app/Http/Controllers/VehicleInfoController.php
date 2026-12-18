@@ -16,13 +16,11 @@ class VehicleInfoController extends Controller
 
     public function index()
     {
-        $this->authorize('admin-actions');
         return view('parked-fleet-overview');
     }
 
     public function store(Request $request)
     {
-        $this->authorize('admin-actions');
         
         $request->validate([
             'PlateNumber' => 'required|string|max:120',
@@ -39,7 +37,6 @@ class VehicleInfoController extends Controller
 
     public function list(Request $request)
     {
-        $this->authorize('admin-actions');
         
         if ($request->ajax()) {
             $data = VehicleInfo::where('Status', 'Parked')->get();
@@ -57,7 +54,6 @@ class VehicleInfoController extends Controller
 
     public function show($id)
     {
-        $this->authorize('admin-actions');
         
         $vehicle = VehicleInfo::find($id);
         if (!$vehicle) {
@@ -68,7 +64,6 @@ class VehicleInfoController extends Controller
 
     public function destroy($id)
     {
-        $this->authorize('admin-actions');
         
         $vehicle = VehicleInfo::find($id);
         if (!$vehicle) {
@@ -80,7 +75,6 @@ class VehicleInfoController extends Controller
 
     public function checkoutVehicle(Request $request, $vehicleId)
     {
-        $this->authorize('admin-actions');
         
         $vehicle = VehicleInfo::find($vehicleId);
         if (!$vehicle) {
@@ -107,7 +101,6 @@ class VehicleInfoController extends Controller
 
     public function getCheckedOutVehicles()
     {
-        $this->authorize('admin-actions');
         
         $checkedOutVehicles = VehicleInfo::where('Status', 'Checked Out')->get();
         return view('checked_out_vehicles', ['vehicles' => $checkedOutVehicles]);
@@ -115,7 +108,6 @@ class VehicleInfoController extends Controller
 
     public function showReceipt($id)
     {
-        $this->authorize('admin-actions');
         
         $vehicle = VehicleInfo::find($id);
         if (!$vehicle) {
