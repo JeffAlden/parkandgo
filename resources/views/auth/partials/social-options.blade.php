@@ -1,3 +1,4 @@
+
 @if ($socialFirst ?? false)
     <p class="pg-auth__providers-label">Sign up with</p>
 @else
