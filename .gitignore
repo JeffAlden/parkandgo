@@ -38,3 +38,7 @@ Homestead.yaml
 Thumbs.db
 npm-debug.log
 yarn-error.log
+
+# Local-only project guides (do not commit)
+/AGENTS.md
+/handoff.md
