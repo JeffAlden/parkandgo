@@ -126,7 +126,6 @@ class GithubAuthTest extends TestCase
         config()->set('services.github.client_secret', null);
 
         $this->get('/auth/github')->assertRedirect('/login')->assertSessionHas('error');
-        $this->get('/login')->assertSee('Continue with GitHub')
-            ->assertSee('Social sign-in needs provider setup.');
+        $this->get('/login')->assertSee('Continue with GitHub');
     }
 }

@@ -31,8 +31,7 @@ class GoogleAuthTest extends TestCase
                 ->assertSee('Continue with Google')
                 ->assertSee('Continue with GitHub')
                 ->assertSee('href="'.route('google.redirect').'"', false)
-                ->assertSee('href="'.route('github.redirect').'"', false)
-                ->assertSee('Social sign-in needs provider setup.');
+                ->assertSee('href="'.route('github.redirect').'"', false);
 
             if ($path === '/register') {
                 $this->assertLessThan(

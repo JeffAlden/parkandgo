@@ -13,10 +13,10 @@
     line-height: 1.5;
 }
 .pg-auth *, .pg-auth *::before, .pg-auth *::after { box-sizing: border-box; }
-.pg-auth--split { min-height: 100vh; min-height: 100dvh; display: grid; grid-template-columns: 1fr 1fr; }
+.pg-auth--split { min-height: 100vh; min-height: 100dvh; display: grid; grid-template-columns: 1fr 1fr; overflow: hidden; }
 .pg-auth__panel { grid-column: 2; grid-row: 1; min-width: 0; display: flex; align-items: center; justify-content: center; padding: 18px 24px; }
 .pg-auth__form-wrap { width: min(100%, 380px); }
-.pg-auth__header { margin-bottom: 14px; }
+.pg-auth__header { margin-bottom: 14px; text-align: center; }
 .pg-auth__header h1 { color: var(--auth-ink); font-size: 24px; line-height: 1.4; font-weight: 700; margin: 0 0 8px; }
 .pg-auth__header p { color: var(--auth-muted); margin: 0; }
 .pg-auth__field { margin-bottom: 10px; }
